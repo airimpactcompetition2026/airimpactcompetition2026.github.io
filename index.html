@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People's Choice Award | AIRIMPACT 2026</title>
+  <meta name="description" content="Pilih tim favoritmu di People's Choice Award AIRIMPACT Competition 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <img id="logo" src="images/logo.png" alt="AIRIMPACT 2026">
+      <p id="logoTeks" class="logo-teks" hidden>AIRIMPACT 2026</p>
+      <h1>People's Choice Award</h1>
+      <p class="periode">Voting 2–6 Januari 2027 (WIB)</p>
+      <p>Isi email, pilih satu tim favoritmu, lalu kirim suara.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="status" class="status" hidden></p>
+    <noscript><p class="status">Aktifkan JavaScript untuk mengikuti voting.</p></noscript>
+
+    <form id="gerbang" class="panel" novalidate>
+      <h2>Masukkan emailmu</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" maxlength="120">
+      <label class="setuju">
+        <input type="checkbox" id="setuju">
+        <span>Saya setuju alamat email saya digunakan panitia AIRIMPACT 2026 hanya untuk validasi voting.</span>
+      </label>
+      <!-- honeypot: tidak terlihat oleh manusia -->
+      <div class="hp" aria-hidden="true">
+        <label>Kosongkan kolom ini <input type="text" id="hp" name="kolom_tambahan" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="btn utama">Lanjut pilih tim</button>
+      <p id="pesanEmail" class="pesan galat" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="voting" hidden>
+      <p class="akun">Memilih sebagai <strong id="emailDipakai"></strong> · <button type="button" id="ganti" class="tautan">Ganti email</button></p>
+      <p class="petunjuk">Ketuk gambar untuk memperbesar, lalu tekan <b>Pilih</b> pada satu tim.</p>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <p id="selesai" class="pesan sukses" role="status" hidden></p>
+  </main>
+
+  <div id="bar" class="bar" hidden>
+    <p>Tim pilihanmu: <strong id="pilihan"></strong></p>
+    <button type="button" id="kirim" class="btn utama">Kirim suara</button>
+    <p id="pesan" class="pesan galat" role="status" aria-live="polite"></p>
+  </div>
+
+  <dialog id="lightbox">
+    <div class="lb-atas">
+      <button type="button" class="tutup" id="zoom">Perbesar +</button>
+      <button type="button" class="tutup" id="tutup">Tutup ✕</button>
+    </div>
+    <div class="lb-gambar" id="lbArea"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-bawah">
+      <p id="lbNama" class="nama"></p>
+      <button type="button" class="btn utama" id="lbPilih">Pilih tim ini</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <p>AIRIMPACT Competition 2026</p>
+      <p id="kontak"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Simpan visual tim di folder ini dengan nama berikut (huruf kecil semua):
+tim-01.jpg  Setara Opus 5.5
+tim-02.jpg  Untukmu Maniez
+tim-03.jpg  Menang Mukbang Cikenti
+tim-04.jpg  Jangan biarkan skripsi mengganggu bcc-mu
+tim-05.jpg  pontoon
+tim-06.jpg  GAMADA 27
+tim-07.jpg  Yapyap
+tim-08.jpg  Teti Satu
+tim-09.jpg  IIB
+tim-10.jpg  ALGA-HUB
+logo.png    logo AIRIMPACT (latar transparan, versi putih/terang karena headernya biru)
