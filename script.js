@@ -6,30 +6,44 @@ const KONTAK_PANITIA = "";  // contoh format: "Nama - 08xx"
 const INSTAGRAM = [];       // username tanpa @, contoh format: ["akun1", "akun2"]
 // ============================
 
+// CONTOH TEKS. Ganti dengan isian resmi tiap tim.
+// solusi: maks. 30 karakter. deskripsi: 70-80 karakter.
 const TIM = [
-  { id:"tim-01", nama:"Setara Opus 5.5", judul:"Uji Emisi Ojol yang Tersambung ke Aplikasi, dengan Badge Hijau" },
-  { id:"tim-02", nama:"Untukmu Maniez", judul:"NapasWarga: Memutus Pembakaran Sampah Permukiman di Gang Sempit Bodetabek lewat Plakat Geo-QR dan Jemput Roda Tiga Terjadwal" },
-  { id:"tim-03", nama:"Menang Mukbang Cikenti", judul:"Strategi SEHAT: Mematikan Sumber Asap di Dapur Tahu Bogor lewat Pelet Sekam, Tungku Bersih, dan Label Udara Terverifikasi" },
-  { id:"tim-04", nama:"Jangan biarkan skripsi mengganggu bcc-mu", judul:"Logistik Bernapas: Gerakan Mesin Mati saat Antre untuk Udara Bersih dan Sopir Sehat di Cakung-Cilincing" },
-  { id:"tim-05", nama:"pontoon", judul:"RUMAH LEGA untuk Adek: Intervensi Polusi Udara Rumah Tangga Berbasis Warga untuk Balita Ciputat" },
-  { id:"tim-06", nama:"GAMADA 27", judul:"Xynergi: Optimalisasi Integrasi Logistik untuk Mengurangi Polusi Udara di Koridor Cakung-Priok" },
-  { id:"tim-07", nama:"Yapyap", judul:"Emisight - Platform Deteksi Emisi Kendaraan Berbasis AI dan Remote Sensing untuk Intervensi Uji Emisi Terarah" },
-  { id:"tim-08", nama:"Teti Satu", judul:"Lumbung Cacing: Hub Vermikompos Berbasis Komunitas untuk Mencegah Pembakaran Sampah Organik Rumah Tangga di Kapanewon Ngaglik, Kabupaten Sleman" },
-  { id:"tim-09", nama:"IIB", judul:"#PilahBukanBakar: Lomba antar-RT untuk Menghentikan Asap Bakar Sampah di Kabupaten Bogor" },
-  { id:"tim-10", nama:"ALGA-HUB", judul:"ALGA-HUB: Lihat Polusinya, Ubah Cara Berangkatmu" }
+  { id:"tim-01", nama:"Setara Opus 5.5",
+    solusi:"Uji Emisi Ojol",
+    deskripsi:"Uji emisi kendaraan ojol yang tersambung ke aplikasi, ditandai badge hijau." },
+  { id:"tim-02", nama:"Untukmu Maniez",
+    solusi:"NapasWarga",
+    deskripsi:"Plakat QR dan jemput sampah terjadwal agar warga gang sempit tak lagi membakar." },
+  { id:"tim-03", nama:"Menang Mukbang Cikenti",
+    solusi:"Strategi SEHAT",
+    deskripsi:"Pelet sekam dan tungku bersih untuk mengurangi asap dari dapur usaha tahu." },
+  { id:"tim-04", nama:"Jangan biarkan skripsi mengganggu bcc-mu",
+    solusi:"Logistik Bernapas",
+    deskripsi:"Gerakan mematikan mesin saat antre, demi udara bersih dan sopir yang sehat." },
+  { id:"tim-05", nama:"pontoon",
+    solusi:"RUMAH LEGA",
+    deskripsi:"Aksi bersama warga untuk melindungi balita dari polusi udara di dalam rumah." },
+  { id:"tim-06", nama:"GAMADA 27",
+    solusi:"Xynergi",
+    deskripsi:"Mengatur ulang alur logistik agar polusi udara di jalur angkutan barang turun." },
+  { id:"tim-07", nama:"Yapyap",
+    solusi:"Emisight",
+    deskripsi:"Teknologi AI yang mendeteksi emisi kendaraan agar uji emisi lebih tepat sasaran." },
+  { id:"tim-08", nama:"Teti Satu",
+    solusi:"Lumbung Cacing",
+    deskripsi:"Sampah organik rumah diolah dengan cacing menjadi kompos, bukan lagi dibakar." },
+  { id:"tim-09", nama:"IIB",
+    solusi:"#PilahBukanBakar",
+    deskripsi:"Lomba antar-RT supaya warga memilah sampah dan berhenti membakarnya di rumah." },
+  { id:"tim-10", nama:"ALGA-HUB",
+    solusi:"ALGA-HUB",
+    deskripsi:"Informasi tingkat polusi yang membantu kamu memilih cara berangkat lebih sehat." }
 ];
 
 const $ = id => document.getElementById(id);
 let dipilih = null, dilihat = null, mengirim = false, email = "";
 
-function acak(a) {
-  const b = a.slice();
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-}
 
 function el(tag, cls, teks) {
   const e = document.createElement(tag);
@@ -40,7 +54,7 @@ function el(tag, cls, teks) {
 
 const gambarTim = t => "images/" + t.id + ".jpg";
 
-acak(TIM).forEach(t => {
+[...TIM].sort((a, b) => a.nama.localeCompare(b.nama, "id", { sensitivity: "base", numeric: true })).forEach(t => {
   const kartu = el("article", "kartu");
   kartu.dataset.id = t.id;
 
@@ -58,9 +72,9 @@ acak(TIM).forEach(t => {
   const info = el("div", "info");
   const tombol = el("button", "btn", "Pilih");
   tombol.type = "button";
-  tombol.setAttribute("aria-label", "Pilih tim " + t.nama);
+  tombol.setAttribute("aria-label", "Pilih " + t.solusi + " dari tim " + t.nama);
   tombol.onclick = () => pilih(t);
-  info.append(el("p", "nama", t.nama), el("p", "judul", t.judul), tombol);
+  info.append(el("p", "nama", t.solusi), el("p", "judul", t.deskripsi), el("p", "tim", "Tim " + t.nama), tombol);
 
   kartu.append(g, info);
   $("grid").appendChild(kartu);
@@ -68,7 +82,7 @@ acak(TIM).forEach(t => {
 
 function pilih(t) {
   dipilih = t;
-  $("pilihan").textContent = t.nama;
+  $("pilihan").textContent = t.solusi + " (tim " + t.nama + ")";
   document.querySelectorAll(".kartu").forEach(k => {
     const ya = k.dataset.id === t.id;
     k.classList.toggle("dipilih", ya);
@@ -82,7 +96,7 @@ function buka(t) {
   dilihat = t;
   $("lbImg").src = gambarTim(t);
   $("lbImg").alt = "Visual tim " + t.nama;
-  $("lbNama").textContent = t.nama;
+  $("lbNama").textContent = t.solusi + " (tim " + t.nama + ")";
   $("lightbox").showModal();
   aturZoom(false);
 }
@@ -179,7 +193,7 @@ $("kirim").onclick = async () => {
   $("kirim").disabled = false;
 
   if (!hasil) return $("pesan").textContent = "Koneksi bermasalah. Coba kirim lagi; jika muncul pesan email sudah dipakai, suaramu sudah tercatat.";
-  if (hasil.ok) return selesai("Terima kasih, suaramu untuk " + tim.nama + " sudah tercatat.");
+  if (hasil.ok) return selesai("Terima kasih, suaramu untuk " + tim.solusi + " sudah tercatat.");
   if (hasil.code === "duplikat" && pernahGagal) return selesai("Email ini sudah tercatat memberikan suara.");
   $("pesan").textContent = hasil.message || "Suara gagal dikirim. Coba lagi.";
 };
@@ -196,7 +210,7 @@ function selesai(teks) {
 (function () {
   const now = Date.now();
   let teks = "";
-  if (now < Date.parse("2027-01-02T00:00:00+07:00")) teks = "Voting belum dibuka. Dibuka 2 Januari 2027 pukul 00.00 WIB.";
+  if (now < Date.parse("2027-01-02T00:01:00+07:00")) teks = "Voting belum dibuka. Dibuka 2 Januari 2027.";
   else if (now >= Date.parse("2027-01-07T00:00:00+07:00")) teks = "Voting sudah ditutup. Terima kasih atas partisipasimu.";
   if (teks) { $("status").textContent = teks; $("status").hidden = false; }
 })();
