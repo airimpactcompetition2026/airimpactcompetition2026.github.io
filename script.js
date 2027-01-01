@@ -6,36 +6,36 @@ const KONTAK_PANITIA = "";  // contoh format: "Nama - 08xx"
 const INSTAGRAM = [];       // username tanpa @, contoh format: ["akun1", "akun2"]
 // ============================
 
-// CONTOH TEKS. Ganti dengan isian resmi tiap tim.
+// Teks dari form Materi Finalis People's Choice (per 1 Jan 2027).
 // solusi: maks. 30 karakter. deskripsi: 70-80 karakter.
 const TIM = [
   { id:"tim-01", nama:"Setara Opus 5.5",
-    solusi:"Uji Emisi Ojol",
-    deskripsi:"Uji emisi kendaraan ojol yang tersambung ke aplikasi, ditandai badge hijau." },
+    solusi:"Uji Emisi Ojol Badge Hijau",
+    deskripsi:"Ajak ojol rutin uji emisi gratis tanpa tilang. Lolos dapat Badge Hijau dan koin." },
   { id:"tim-02", nama:"Untukmu Maniez",
     solusi:"NapasWarga",
-    deskripsi:"Plakat QR dan jemput sampah terjadwal agar warga gang sempit tak lagi membakar." },
+    deskripsi:"Pindai QR, sampah dijemput gratis, dapat voucher, tak perlu lagi dibakar." },
   { id:"tim-03", nama:"Menang Mukbang Cikenti",
-    solusi:"Strategi SEHAT",
-    deskripsi:"Pelet sekam dan tungku bersih untuk mengurangi asap dari dapur usaha tahu." },
+    solusi:"SEHAT: Matikan Asap Dapur Tahu",
+    deskripsi:"Bantu perajin tahu lepas dari asap kayu lewat pelet sekam dan tungku bersih." },
   { id:"tim-05", nama:"pontoon",
     solusi:"RUMAH LEGA",
-    deskripsi:"Aksi bersama warga untuk melindungi balita dari polusi udara di dalam rumah." },
+    deskripsi:"Tiga asap mengintai di rumah. Alihkan, pantau, dan jaga bareng satu gang!" },
   { id:"tim-06", nama:"GAMADA 27",
-    solusi:"Xynergi",
-    deskripsi:"Mengatur ulang alur logistik agar polusi udara di jalur angkutan barang turun." },
+    solusi:"XYNERGI",
+    deskripsi:"Mengatur jadwal truk sesuai kapasitas depo untuk mengurangi antrean dan emisi" },
   { id:"tim-07", nama:"Yapyap",
-    solusi:"Emisight",
-    deskripsi:"Teknologi AI yang mendeteksi emisi kendaraan agar uji emisi lebih tepat sasaran." },
+    solusi:"EmiSight, teman uji emisimu",
+    deskripsi:"Dorong kebiasaan uji emisi lewat deteksi dini dan rekomendasi lokasi terdekat." },
   { id:"tim-08", nama:"Teti Satu",
     solusi:"Lumbung Cacing",
-    deskripsi:"Sampah organik rumah diolah dengan cacing menjadi kompos, bukan lagi dibakar." },
+    deskripsi:"Daun dijemput gratis dari depan rumah, diolah cacing, tidak lagi dibakar." },
   { id:"tim-09", nama:"IIB",
     solusi:"#PilahBukanBakar",
-    deskripsi:"Lomba antar-RT supaya warga memilah sampah dan berhenti membakarnya di rumah." },
+    deskripsi:"Ajak warga pilah sampah dari dapur lewat lomba RT dengan asap paling sedikit." },
   { id:"tim-10", nama:"ALGA-HUB",
-    solusi:"ALGA-HUB",
-    deskripsi:"Informasi tingkat polusi yang membantu kamu memilih cara berangkat lebih sehat." }
+    solusi:"Alga Hub",
+    deskripsi:"ALGA-HUB mengajak ganti motor 2 hari seminggu lewat info polusi, bot, & teman." }
 ];
 
 const $ = id => document.getElementById(id);
